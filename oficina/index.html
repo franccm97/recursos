@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cómo está montada mi oficina de agentes</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600&display=swap"><style>/* VOICE directo, de tú a tú. IDEA hoja de rodaje: claqueta amarilla. PICTURE bloque amarillo con la palabra gigante. COLOUR amarillo #FFC21A, negro, blanco. TYPE Archivo Black + Inter. LAYOUT una columna. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0d0d);--ink:light-dark(#111,#f2f2f2);--y:#FFC21A;--soft:light-dark(#f4f1e8,#1c1b17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.hero{background:var(--y);color:#111;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+.hero b{display:block;font:clamp(56px,14vw,150px)/.9 "Archivo Black",Impact,sans-serif;letter-spacing:-.02em;word-break:break-word}
+.hero h1{font:600 clamp(24px,4vw,38px)/1.15 Inter,sans-serif;margin:18px 0 6px;text-wrap:balance;max-width:24ch}
+.hero p{margin:0;font-size:15px}
+main{max-width:720px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px)}
+h2{font:22px/1.2 "Archivo Black",sans-serif;margin:40px 0 10px}
+pre{background:var(--soft);padding:16px;border-radius:10px;overflow-x:auto;font-size:14px;white-space:pre-wrap}
+code{background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}pre code{background:none;padding:0}
+button{font:600 15px Inter,sans-serif;background:#111;color:#fff;border:0;border-radius:8px;padding:12px 18px;min-height:44px;cursor:pointer}
+.end{margin-top:48px;background:var(--y);color:#111;padding:20px;border-radius:12px;font-weight:600}
+li{margin:6px 0}</style></head><body>
+<header class="hero"><b>OFICINA</b><h1>Cómo está montada mi oficina de agentes</h1><p>Lo que te prometí en el vídeo · Franc Cosp · @franccosp</p></header>
+<main><p>Mi empresa tiene turno de noche. No son personas: son agentes de IA (Claude Code), cada uno con un trabajo,</p>
+<p>sus reglas y un jefe. Así está montado, para que copies la idea en tu negocio.</p>
+<h2>1. Un mapa, no un montón de chats</h2>
+<p>Una carpeta por departamento (producto, marketing, ventas, operaciones, finanzas). Dentro de cada una, un archivo</p>
+<p>de reglas (<code>CLAUDE.md</code>) que el agente lee <strong>siempre</strong> al empezar: quién soy, cómo trabajo, qué no toca nunca.</p>
+<p>Arriba del todo, un «director» que ve todas las carpetas y reparte el trabajo.</p>
+<h2>2. Cada agente, una sola tarea</h2>
+<ul>
+<li><strong>Vera</strong> mira cada noche qué ha publicado la competencia.</li>
+<li><strong>Rita</strong> lee las noticias de IA y me deja el resumen para cuando me despierte.</li>
+<li><strong>Nil</strong> deja preparado lo que se publica en redes.</li>
+</ul>
+<p>Uno que hace de todo no hace nada bien. Nombre, tarea y límites: eso es un agente.</p>
+<h2>3. Se pasan el trabajo entre ellos</h2>
+<p>Cada uno deja su resultado en un sitio fijo (un archivo, una carpeta) y el siguiente lo recoge. Yo no hago de mensajero.</p>
+<h2>4. Sin mi «sí», nada</h2>
+<p>Leer y preparar: lo hacen solos. Enviar, publicar, pagar o borrar: <strong>siempre</strong> con mi sí. Es la regla más importante.</p>
+<h2>5. Hora fija</h2>
+<p>Lo que se repite va con horario: de noche trabajan, a las 8 tengo el parte. Me levanto, lo leo y digo sí o no.</p>
+<h2>6. Aprenden de mí</h2>
+<p>Cuando corrijo algo, se apunta en un archivo de «lo aprendido» por departamento, y la próxima vez ya no lo repiten.</p>
+<h2>Para empezar tú (esta semana)</h2>
+<ol>
+<li>Elige <strong>una</strong> tarea que hagas cada día y odies.</li>
+<li>Escribe sus reglas en un archivo: qué hace, qué es importante, qué no toca.</li>
+<li>Dale solo las herramientas justas (leer, sí; borrar, no).</li>
+<li>Que te enseñe antes de hacer nada.</li>
+<li>Ponle una hora.</li>
+</ol>
+<p>Cuando funcione, el segundo agente. Así nace una oficina.</p>
+<p class="end">¿Quieres que te lo monte en tu negocio? Escríbeme por DM.</p></main>
+<script>{const b=document.getElementById('cp');if(b)b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('pr').textContent);b.textContent='Copiado'}catch(e){b.textContent='Selecciónalo y cópialo'}})}</script></body></html>
