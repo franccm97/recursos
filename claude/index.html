@@ -1,0 +1,141 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La chuleta · antes de programar con IA</title>
+<meta name="description" content="La chuleta de Franc Cosp: los conceptos que tienes que entender antes de pedirle una app a la IA. Base de datos, API, error, git, CLAUDE.md y el plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Geist:wght@400;600&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+/* VOICE de tú a tú, formativo, sin humo. Lo que dice el vídeo C1, y un paso más
+   IDEA la chuleta que tienes al lado mientras la IA programa: qué es, cuándo te la lía y qué decirle
+   PICTURE una tarjeta por concepto, con la frase para copiar en un terminal
+   COLOUR sinfín #F4F4F1, tinta #0B0B0C, ámbar #FFB81C solo en el «ojo», acero #6B6C72
+   TYPE Unbounded (titular) + Geist, frases en Geist Mono
+   LAYOUT título; los 3 del vídeo grandes; 3 más; cómo revisar; la chuleta en imagen. En móvil, una columna */
+:root{color-scheme:light dark;--bg:light-dark(#F4F4F1,#0B0B0C);--ink:light-dark(#0B0B0C,#F4F4F1);--steel:light-dark(#5d5e64,#a4a5ab);--amber:#FFB81C;--line:light-dark(#dcdcd6,#26262a);--panel:light-dark(#ffffff,#141416);--soft:light-dark(#ecebe6,#1a1a1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header{padding-top:clamp(22px,4vw,44px)}
+.logo{font:600 15px "Geist Mono",monospace;letter-spacing:.04em}
+.logo i{display:inline-block;width:.55em;height:1em;background:var(--amber);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.logo i{animation:none}}
+h1{font:800 clamp(30px,5.6vw,58px)/1.05 Unbounded,system-ui,sans-serif;letter-spacing:-.02em;margin:14px 0 10px;max-width:18ch;text-wrap:balance}
+.sub{margin:0;color:var(--steel);max-width:60ch}
+section{padding-top:clamp(36px,6vw,64px)}
+h2{font:600 clamp(22px,3vw,30px)/1.1 Unbounded,sans-serif;letter-spacing:-.02em;margin:0 0 18px;max-width:28ch}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.card .n{font:600 13px "Geist Mono",monospace;color:var(--steel)}
+.card h3{margin:0;font:800 clamp(20px,2.4vw,26px)/1.1 Unbounded,sans-serif;letter-spacing:-.01em}
+.card p{margin:0}
+.card .ojo{background:color-mix(in srgb,var(--amber) 16%,transparent);border-left:4px solid var(--amber);border-radius:6px;padding:8px 10px;font-size:15px;line-height:1.45}
+.card .ojo b{font:600 12px "Geist Mono",monospace;display:block;letter-spacing:.04em}
+.say{margin-top:auto;background:#0B0B0C;color:#e9e9e4;border-radius:10px;overflow:hidden;font:14px/1.5 "Geist Mono",monospace}
+.say .tb{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;background:#17171a;color:#8d8e94;font-size:12px}
+.say pre{margin:0;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+.say pre::before{content:"› ";color:var(--amber)}
+.copy{all:unset;box-sizing:border-box;margin-left:auto;cursor:pointer;font:600 12px "Geist Mono",monospace;color:#0B0B0C;background:var(--amber);border-radius:6px;padding:0 10px;min-height:32px;display:inline-flex;align-items:center}
+.copy:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.big .card{border-width:2px}
+.mini{font:14px/1.5 "Geist Mono",monospace;background:var(--soft);border-radius:8px;padding:8px 10px;overflow-x:auto}
+.mini table{border-collapse:collapse;width:100%}.mini td,.mini th{padding:2px 8px 2px 0;text-align:left;white-space:nowrap}.mini th{color:var(--steel);font-weight:600}
+.mini .err{color:light-dark(#b3261e,#ff8a80)}.mini mark{background:var(--amber);color:#0B0B0C;padding:0 4px;border-radius:3px}
+.check{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.check li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.check input{width:22px;height:22px;accent-color:var(--amber);margin:2px 0 0;flex:none}
+.check label{cursor:pointer}
+.img{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:center}
+.img img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}
+.btn{display:inline-flex;align-items:center;font:600 15px Geist,sans-serif;background:var(--ink);color:var(--bg);border-radius:10px;padding:0 18px;min-height:44px;text-decoration:none}
+.btn:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.cta{margin-top:clamp(40px,7vw,72px);background:var(--amber);color:#0B0B0C}
+.cta .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:28px 0}
+.cta p{margin:0;font:800 clamp(20px,3vw,28px)/1.15 Unbounded,sans-serif;max-width:28ch}
+.cta a{font:600 16px Geist,sans-serif;color:#fff;background:#0B0B0C;border-radius:10px;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+footer{padding:24px 0 40px;font:14px "Geist Mono",monospace;color:var(--steel)}
+footer a{color:inherit}
+.vis{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.grid,.img{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+
+<header class="band"><div class="wrap">
+<div class="logo">FRANC<i></i> <span style="color:var(--steel)">// lo que te prometí en el vídeo</span></div>
+<h1>La chuleta: antes de pedirle una app a la IA</h1>
+<p class="sub">La IA te escribe la app. Lo difícil es saber si lo que ha escrito está bien. Estos son los conceptos que te dejan revisarlo, y la frase que le dices en cada caso.</p>
+</div></header>
+
+<section class="band big"><div class="wrap">
+<h2>Los 3 del vídeo</h2>
+<div class="grid">
+<article class="card"><span class="n">// 1</span><h3>Base de datos</h3>
+<p>Donde tu app guarda la información, en tablas: filas y columnas.</p>
+<div class="mini" aria-label="Ejemplo de tabla"><table><tr><th>id</th><th>nombre</th><th>cita</th></tr><tr><td>1</td><td>Laura</td><td>lun 10:00</td></tr><tr><td>2</td><td>Marc</td><td>mar 17:30</td></tr></table></div>
+<p class="ojo"><b>OJO</b>Si la IA cambia su estructura sin avisar (borra o renombra una columna), pierdes los datos. Y son lo más importante que tienes.</p>
+<div class="say"><div class="tb">dile<button class="copy" type="button">Copiar</button></div><pre>Antes de tocar la base de datos, dime qué vas a cambiar y haz una copia.</pre></div></article>
+
+<article class="card"><span class="n">// 2</span><h3>API</h3>
+<p>La puerta por la que tu app le pide algo a otro programa (un pago, el tiempo, cualquier cosa) y recibe una respuesta.</p>
+<div class="mini">tu app → <mark>API</mark> → otro programa<br>← «pagado ✓»</div>
+<p class="ojo"><b>OJO</b>Casi todas piden una clave. La clave es como la llave de casa: nunca en el código ni pegada en un chat.</p>
+<div class="say"><div class="tb">dile<button class="copy" type="button">Copiar</button></div><pre>Guarda las claves en un archivo .env y no lo subas nunca a GitHub.</pre></div></article>
+
+<article class="card"><span class="n">// 3</span><h3>El error</h3>
+<p>El mensaje que dice qué ha fallado y en qué línea. No es un problema: es la pista.</p>
+<div class="mini"><span class="err">TypeError: no se puede leer «precio»</span><br>en reservas.js, <mark>línea 42</mark></div>
+<p class="ojo"><b>OJO</b>No lo resumas con tus palabras. Cópialo entero, con el archivo y la línea, y dáselo a la IA.</p>
+<div class="say"><div class="tb">dile<button class="copy" type="button">Copiar</button></div><pre>Este es el error completo. Explícame qué pasa antes de arreglarlo.</pre></div></article>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Y 3 más que te van a salvar</h2>
+<div class="grid">
+<article class="card"><span class="n">// 4</span><h3>Git</h3>
+<p>Guarda versiones de tu proyecto. Cada <code>commit</code> es una foto. GitHub es la nube donde viven esas fotos.</p>
+<p class="ojo"><b>OJO</b>Si la IA la lía, vuelves a la foto de antes. Pero solo si la hiciste.</p>
+<div class="say"><div class="tb">dile<button class="copy" type="button">Copiar</button></div><pre>Haz un commit antes de empezar y otro cuando funcione.</pre></div></article>
+
+<article class="card"><span class="n">// 5</span><h3>CLAUDE.md</h3>
+<p>Un archivo de texto dentro de tu proyecto que Claude Code lee cada vez que empiezas: qué es el proyecto, cómo se trabaja y lo que no tiene que hacer nunca.</p>
+<p class="ojo"><b>OJO</b>Lo que le dices dos veces, va ahí. Si no sabes cómo empezar, escribe <code>/init</code>.</p>
+<div class="say"><div class="tb">dile<button class="copy" type="button">Copiar</button></div><pre>Apunta esto en el CLAUDE.md para que no te lo tenga que repetir.</pre></div></article>
+
+<article class="card"><span class="n">// 6</span><h3>El plan</h3>
+<p>Antes del código, el plan. Que te pregunte lo que no sabe: quién lo usa, desde dónde, qué pasa si algo falla.</p>
+<p class="ojo"><b>OJO</b>Sin plan te hace «una cualquiera». Con plan, la tuya.</p>
+<div class="say"><div class="tb">dile<button class="copy" type="button">Copiar</button></div><pre>No escribas código todavía. Hazme preguntas y dime el plan y qué archivos vas a tocar.</pre></div></article>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Antes de darlo por bueno</h2>
+<ul class="check">
+<li><input type="checkbox" id="k1"><label for="k1"><b>¿Ha tocado la base de datos?</b> Que te diga qué ha cambiado.</label></li>
+<li><input type="checkbox" id="k2"><label for="k2"><b>¿Hay alguna clave a la vista?</b> Fuera del código, al <code>.env</code>.</label></li>
+<li><input type="checkbox" id="k3"><label for="k3"><b>¿Sale algún error?</b> Cópialo entero y pásaselo.</label></li>
+<li><input type="checkbox" id="k4"><label for="k4"><b>¿Hiciste commit?</b> Si no, ahora.</label></li>
+</ul>
+</div></section>
+
+<section class="band"><div class="wrap img">
+<img src="chuleta.png" width="1080" height="1350" alt="La chuleta en una imagen: base de datos, API, el error, git, CLAUDE.md y el plan, con la frase para cada uno.">
+<div><h2>La chuleta, en una imagen</h2><p class="sub">Guárdala en el móvil y tenla a mano la próxima vez que abras la IA.</p><p><a class="btn" href="chuleta.png" download="chuleta-franc.png">Descargar la imagen</a></p></div>
+</div></section>
+
+<div class="cta band"><div class="wrap"><p>Cada semana, un concepto. Sin humo.</p><a href="https://www.instagram.com/franccosp/">Sígueme en Instagram</a></div></div>
+<footer class="band"><div class="wrap">// Franc Cosp · @franccosp · <a href="../">más recursos</a></div></footer>
+<p class="vis" aria-live="polite" id="live"></p>
+
+<script>
+for (const b of document.querySelectorAll(".copy")) b.addEventListener("click", async () => {
+  const t = b.closest(".say").querySelector("pre").textContent;
+  try { await navigator.clipboard.writeText(t); b.textContent = "Copiado ✓"; document.getElementById("live").textContent = "Frase copiada"; }
+  catch { const r = document.createRange(); r.selectNodeContents(b.closest(".say").querySelector("pre")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selecciónala"; }
+  setTimeout(() => (b.textContent = "Copiar"), 1600);
+});
+</script>
+</body></html>
