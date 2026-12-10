@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Así reviso cada vídeo</title>
+<meta name="description" content="La sala de revisión de Franc Cosp: cómo un vídeo pasa de bruto a publicado y las 12 reglas con las que lo revisa un agente.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Geist:wght@400;600&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+/* VOICE de tú a tú. IDEA la sala: un agente monta, otro revisa, yo corrijo y cada nota es una regla. PICTURE el camino en 5 pasos y las 12 reglas
+   COLOUR sinfín #F4F4F1, tinta #0B0B0C, ámbar #FFB81C solo en el «ojo», acero #6B6C72
+   TYPE Unbounded (titular) + Geist, frases en Geist Mono. Misma familia que la chuleta de C1 */
+:root{color-scheme:light dark;--bg:light-dark(#F4F4F1,#0B0B0C);--ink:light-dark(#0B0B0C,#F4F4F1);--steel:light-dark(#5d5e64,#a4a5ab);--amber:#FFB81C;--line:light-dark(#dcdcd6,#26262a);--panel:light-dark(#ffffff,#141416);--soft:light-dark(#ecebe6,#1a1a1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header{padding-top:clamp(22px,4vw,44px)}
+.logo{font:600 15px "Geist Mono",monospace;letter-spacing:.04em}
+.logo i{display:inline-block;width:.55em;height:1em;background:var(--amber);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.logo i{animation:none}}
+h1{font:800 clamp(30px,5.6vw,58px)/1.05 Unbounded,system-ui,sans-serif;letter-spacing:-.02em;margin:14px 0 10px;max-width:18ch;text-wrap:balance}
+.sub{margin:0;color:var(--steel);max-width:60ch}
+section{padding-top:clamp(36px,6vw,64px)}
+h2{font:600 clamp(22px,3vw,30px)/1.1 Unbounded,sans-serif;letter-spacing:-.02em;margin:0 0 18px;max-width:28ch}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.card .n{font:600 13px "Geist Mono",monospace;color:var(--steel)}
+.card h3{margin:0;font:800 clamp(19px,2.2vw,24px)/1.1 Unbounded,sans-serif;letter-spacing:-.01em}
+.card p{margin:0}
+.card ul{margin:0;padding-left:18px}.card li{margin:4px 0}
+.ojo{background:color-mix(in srgb,var(--amber) 16%,transparent);border-left:4px solid var(--amber);border-radius:6px;padding:8px 10px;font-size:15px;line-height:1.45;margin:0}
+.ojo b{font:600 12px "Geist Mono",monospace;display:block;letter-spacing:.04em}
+.say{margin-top:auto;background:#0B0B0C;color:#e9e9e4;border-radius:10px;overflow:hidden;font:14px/1.5 "Geist Mono",monospace}
+.say .tb{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;background:#17171a;color:#8d8e94;font-size:12px}
+.say pre{margin:0;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+.say pre::before{content:"› ";color:var(--amber)}
+.say.file pre{padding:14px 16px;max-height:520px;overflow:auto}
+.say.file pre::before{content:none}
+.copy{all:unset;box-sizing:border-box;margin-left:auto;cursor:pointer;font:600 12px "Geist Mono",monospace;color:#0B0B0C;background:var(--amber);border-radius:6px;padding:0 10px;min-height:32px;display:inline-flex;align-items:center}
+.copy:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.big .card{border-width:2px}
+.mini{font:14px/1.5 "Geist Mono",monospace;background:var(--soft);border-radius:8px;padding:8px 10px;overflow-x:auto}
+.mini mark{background:var(--amber);color:#0B0B0C;padding:0 4px;border-radius:3px}
+code{font-family:"Geist Mono",monospace;font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.check{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.check li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.check input{width:22px;height:22px;accent-color:var(--amber);margin:2px 0 0;flex:none}
+.check label{cursor:pointer}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:f}
+.flow li{counter-increment:f;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;position:relative}
+.flow li::before{content:counter(f);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font:600 14px "Geist Mono",monospace;margin-bottom:8px}
+.flow li:last-child::before{background:var(--amber);color:#0B0B0C}
+.flow b{display:block;line-height:1.25}.flow span{color:var(--steel);font-size:15px}
+.rule{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:baseline}
+.rule .n{grid-row:span 2;font:800 28px/1 Unbounded,sans-serif;color:var(--amber)}
+.btn{display:inline-flex;align-items:center;font:600 15px Geist,sans-serif;background:var(--ink);color:var(--bg);border-radius:10px;padding:0 18px;min-height:44px;text-decoration:none}
+.btn:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.cta{margin-top:clamp(40px,7vw,72px);background:var(--amber);color:#0B0B0C}
+.cta .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:28px 0}
+.cta p{margin:0;font:800 clamp(20px,3vw,28px)/1.15 Unbounded,sans-serif;max-width:28ch}
+.cta a{font:600 16px Geist,sans-serif;color:#fff;background:#0B0B0C;border-radius:10px;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+footer{padding:24px 0 40px;font:14px "Geist Mono",monospace;color:var(--steel)}
+footer a{color:inherit}
+.vis{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:900px){.grid,.grid.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.grid,.grid.g2,.grid.g4,.flow{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+
+<header class="band"><div class="wrap">
+<div class="logo">FRANC<i></i> <span style="color:var(--steel)">// lo que te prometí en el vídeo</span></div>
+<h1>Así reviso cada vídeo</h1>
+<p class="sub">Nunca había editado un vídeo. Esta es la sala donde mis agentes me los montan y yo solo corrijo.</p>
+</div></header>
+
+<section class="band big"><div class="wrap">
+<h2>De un bruto a un reel publicado</h2>
+<ol class="flow"><li><b>Grabo</b><span>El bruto entra solo en la sala.</span></li><li><b>Un agente lo monta</b><span>Corta, pone subtítulos y cambia de plano.</span></li><li><b>Otro lo revisa</b><span>Con mis 12 reglas, antes de que yo lo vea.</span></li><li><b>Yo dejo notas</b><span>En el segundo exacto.</span></li><li><b>Cada nota, una regla</b><span>Por eso cada vez corrijo menos.</span></li></ol>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Mis 12 reglas</h2>
+<div class="grid g4"><article class="card rule"><span class="n">1</span><h3>Nada sobra</h3><p>Si una frase o un plano no aporta, fuera.</p></article><article class="card rule"><span class="n">2</span><h3>Ritmo</h3><p>40 segundos como mucho.</p></article><article class="card rule"><span class="n">3</span><h3>Ningún corte se nota</h3><p>No se corta antes de la última sílaba. Cada salto se tapa con un cambio de plano.</p></article><article class="card rule"><span class="n">4</span><h3>Recurso, solo si cuenta lo mismo</h3><p>La imagen de apoyo dice lo que se está diciendo, y es real.</p></article><article class="card rule"><span class="n">5</span><h3>Gancho y final</h3><p>Entra de golpe. El final se entiende.</p></article><article class="card rule"><span class="n">6</span><h3>Textos</h3><p>Subtítulos pequeños abajo. Lo de arriba, grande.</p></article><article class="card rule"><span class="n">7</span><h3>Que se entienda sin pensar</h3><p>Si hay que pararse a pensarlo, se cambia.</p></article><article class="card rule"><span class="n">8</span><h3>Se oye bien</h3><p>Voz clara, música floja, todo al mismo volumen.</p></article><article class="card rule"><span class="n">9</span><h3>Pantallas reales</h3><p>Lo que enseño es de verdad, no una maqueta.</p></article><article class="card rule"><span class="n">10</span><h3>Idiomas</h3><p>Cada texto, en el idioma del vídeo.</p></article><article class="card rule"><span class="n">11</span><h3>Sonido en cada acción</h3><p>Lo que aparece en pantalla, suena.</p></article><article class="card rule"><span class="n">12</span><h3>Encuadre limpio</h3><p>Nada cortado ni tapado.</p></article></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Hazte tu revisor</h2>
+<p class="sub" style="margin-bottom:14px">Pégale esto a tu agente. Lo importante no son mis 12: es que cada nota tuya se convierta en una regla.</p><div class="say file"><div class="tb">tu agente revisor<button class="copy" type="button">Copiar</button></div><pre>Eres el revisor de mis vídeos. Antes de que yo vea un montaje, revísalo con estas 12 reglas
+y dame cada fallo con el segundo exacto y cómo arreglarlo. Al final: LISTO o NO LISTO.
+
+1. Nada sobra: Si una frase o un plano no aporta, fuera.
+2. Ritmo: 40 segundos como mucho.
+3. Ningún corte se nota: No se corta antes de la última sílaba. Cada salto se tapa con un cambio de plano.
+4. Recurso, solo si cuenta lo mismo: La imagen de apoyo dice lo que se está diciendo, y es real.
+5. Gancho y final: Entra de golpe. El final se entiende.
+6. Textos: Subtítulos pequeños abajo. Lo de arriba, grande.
+7. Que se entienda sin pensar: Si hay que pararse a pensarlo, se cambia.
+8. Se oye bien: Voz clara, música floja, todo al mismo volumen.
+9. Pantallas reales: Lo que enseño es de verdad, no una maqueta.
+10. Idiomas: Cada texto, en el idioma del vídeo.
+11. Sonido en cada acción: Lo que aparece en pantalla, suena.
+12. Encuadre limpio: Nada cortado ni tapado.
+
+Cada vez que te deje una nota nueva, conviértela en una regla y añádela aquí.
+No digas «corregido» sin haberlo mirado.</pre></div>
+</div></section>
+
+<div class="cta band"><div class="wrap"><p>Cada semana, cómo trabajo con IA.</p><a href="https://www.instagram.com/franccosp/">Sígueme en Instagram</a></div></div>
+<footer class="band"><div class="wrap">// Franc Cosp · @franccosp · <a href="../">más recursos</a></div></footer>
+<p class="vis" aria-live="polite" id="live"></p>
+<script>
+for (const b of document.querySelectorAll(".copy")) b.addEventListener("click", async () => {
+  const p = b.closest(".say").querySelector("pre");
+  try { await navigator.clipboard.writeText(p.textContent); b.textContent = "Copiado ✓"; document.getElementById("live").textContent = "Copiado"; }
+  catch { const r = document.createRange(); r.selectNodeContents(p); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selecciónalo"; }
+  setTimeout(() => (b.textContent = "Copiar"), 1600);
+});
+</script>
+</body></html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Git y GitHub: la chuleta</title>
+<meta name="description" content="La chuleta de Franc Cosp de git y GitHub: qué es cada uno, las 6 órdenes que vas a usar y qué decirle a Claude.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Geist:wght@400;600&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+/* VOICE de tú a tú, formativo. IDEA el Ctrl+Z de quien programa con IA. PICTURE git y GitHub lado a lado y una tarjeta por orden
+   COLOUR sinfín #F4F4F1, tinta #0B0B0C, ámbar #FFB81C solo en el «ojo», acero #6B6C72
+   TYPE Unbounded (titular) + Geist, frases en Geist Mono. Misma familia que la chuleta de C1 */
+:root{color-scheme:light dark;--bg:light-dark(#F4F4F1,#0B0B0C);--ink:light-dark(#0B0B0C,#F4F4F1);--steel:light-dark(#5d5e64,#a4a5ab);--amber:#FFB81C;--line:light-dark(#dcdcd6,#26262a);--panel:light-dark(#ffffff,#141416);--soft:light-dark(#ecebe6,#1a1a1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header{padding-top:clamp(22px,4vw,44px)}
+.logo{font:600 15px "Geist Mono",monospace;letter-spacing:.04em}
+.logo i{display:inline-block;width:.55em;height:1em;background:var(--amber);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.logo i{animation:none}}
+h1{font:800 clamp(30px,5.6vw,58px)/1.05 Unbounded,system-ui,sans-serif;letter-spacing:-.02em;margin:14px 0 10px;max-width:18ch;text-wrap:balance}
+.sub{margin:0;color:var(--steel);max-width:60ch}
+section{padding-top:clamp(36px,6vw,64px)}
+h2{font:600 clamp(22px,3vw,30px)/1.1 Unbounded,sans-serif;letter-spacing:-.02em;margin:0 0 18px;max-width:28ch}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.card .n{font:600 13px "Geist Mono",monospace;color:var(--steel)}
+.card h3{margin:0;font:800 clamp(19px,2.2vw,24px)/1.1 Unbounded,sans-serif;letter-spacing:-.01em}
+.card p{margin:0}
+.card ul{margin:0;padding-left:18px}.card li{margin:4px 0}
+.ojo{background:color-mix(in srgb,var(--amber) 16%,transparent);border-left:4px solid var(--amber);border-radius:6px;padding:8px 10px;font-size:15px;line-height:1.45;margin:0}
+.ojo b{font:600 12px "Geist Mono",monospace;display:block;letter-spacing:.04em}
+.say{margin-top:auto;background:#0B0B0C;color:#e9e9e4;border-radius:10px;overflow:hidden;font:14px/1.5 "Geist Mono",monospace}
+.say .tb{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;background:#17171a;color:#8d8e94;font-size:12px}
+.say pre{margin:0;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+.say pre::before{content:"› ";color:var(--amber)}
+.say.file pre{padding:14px 16px;max-height:520px;overflow:auto}
+.say.file pre::before{content:none}
+.copy{all:unset;box-sizing:border-box;margin-left:auto;cursor:pointer;font:600 12px "Geist Mono",monospace;color:#0B0B0C;background:var(--amber);border-radius:6px;padding:0 10px;min-height:32px;display:inline-flex;align-items:center}
+.copy:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.big .card{border-width:2px}
+.mini{font:14px/1.5 "Geist Mono",monospace;background:var(--soft);border-radius:8px;padding:8px 10px;overflow-x:auto}
+.mini mark{background:var(--amber);color:#0B0B0C;padding:0 4px;border-radius:3px}
+code{font-family:"Geist Mono",monospace;font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.check{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.check li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.check input{width:22px;height:22px;accent-color:var(--amber);margin:2px 0 0;flex:none}
+.check label{cursor:pointer}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:f}
+.flow li{counter-increment:f;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;position:relative}
+.flow li::before{content:counter(f);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font:600 14px "Geist Mono",monospace;margin-bottom:8px}
+.flow li:last-child::before{background:var(--amber);color:#0B0B0C}
+.flow b{display:block;line-height:1.25}.flow span{color:var(--steel);font-size:15px}
+.rule{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:baseline}
+.rule .n{grid-row:span 2;font:800 28px/1 Unbounded,sans-serif;color:var(--amber)}
+.btn{display:inline-flex;align-items:center;font:600 15px Geist,sans-serif;background:var(--ink);color:var(--bg);border-radius:10px;padding:0 18px;min-height:44px;text-decoration:none}
+.btn:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.cta{margin-top:clamp(40px,7vw,72px);background:var(--amber);color:#0B0B0C}
+.cta .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:28px 0}
+.cta p{margin:0;font:800 clamp(20px,3vw,28px)/1.15 Unbounded,sans-serif;max-width:28ch}
+.cta a{font:600 16px Geist,sans-serif;color:#fff;background:#0B0B0C;border-radius:10px;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+footer{padding:24px 0 40px;font:14px "Geist Mono",monospace;color:var(--steel)}
+footer a{color:inherit}
+.vis{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:900px){.grid,.grid.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.grid,.grid.g2,.grid.g4,.flow{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+
+<header class="band"><div class="wrap">
+<div class="logo">FRANC<i></i> <span style="color:var(--steel)">// lo que te prometí en el vídeo</span></div>
+<h1>Git y GitHub: el Ctrl+Z de quien programa</h1>
+<p class="sub">Git en tu ordenador. GitHub en la nube. Los dos, siempre. Esto es todo lo que necesitas para empezar.</p>
+</div></header>
+
+<section class="band big"><div class="wrap">
+<h2>Los dos, en una línea</h2>
+<div class="grid g2"><article class="card"><span class="n">// git</span><h3>Git = las versiones</h3><p>Vive en tu ordenador. Cada <code>commit</code> es una foto de tu proyecto. Si la IA la lía, vuelves a la foto de antes.</p></article><article class="card"><span class="n">// github</span><h3>GitHub = la nube</h3><p>Donde viven esas fotos fuera de tu ordenador. Desde ahí las compartes y trabajas con otros.</p></article></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Las órdenes que vas a usar</h2>
+<div class="grid"><article class="card"><span class="n">// 1</span><h3>Empezar</h3><p>Una vez por proyecto, dentro de su carpeta.</p><div class="say"><div class="tb">terminal<button class="copy" type="button">Copiar</button></div><pre>git init</pre></div></article><article class="card"><span class="n">// 2</span><h3>Hacer una foto</h3><p>Guarda cómo está todo ahora, con un nombre que diga qué funciona.</p><div class="say"><div class="tb">terminal<button class="copy" type="button">Copiar</button></div><pre>git add .
+git commit -m &quot;funciona el login&quot;</pre></div></article><article class="card"><span class="n">// 3</span><h3>Ver las fotos</h3><p>Una línea por foto, la última arriba.</p><div class="say"><div class="tb">terminal<button class="copy" type="button">Copiar</button></div><pre>git log --oneline</pre></div></article><article class="card"><span class="n">// 4</span><h3>Deshacer lo no guardado</h3><p>Vuelve a la última foto.</p><p class="ojo"><b>OJO</b>Lo que no estaba en una foto, se pierde.</p><div class="say"><div class="tb">terminal<button class="copy" type="button">Copiar</button></div><pre>git restore .</pre></div></article><article class="card"><span class="n">// 5</span><h3>Deshacer la última foto</h3><p>Crea una foto nueva que la deshace. No pierdes nada.</p><div class="say"><div class="tb">terminal<button class="copy" type="button">Copiar</button></div><pre>git revert HEAD</pre></div></article><article class="card"><span class="n">// 6</span><h3>Subir a GitHub</h3><p>Manda tus fotos a la nube.</p><div class="say"><div class="tb">terminal<button class="copy" type="button">Copiar</button></div><pre>git push</pre></div></article></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>O díselo a Claude</h2>
+<div class="grid"><article class="card"><span class="n">// antes</span><h3>Antes de empezar</h3><div class="say"><div class="tb">dile<button class="copy" type="button">Copiar</button></div><pre>Haz un commit antes de empezar y otro cuando funcione.</pre></div></article><article class="card"><span class="n">// la lía</span><h3>Si la ha liado</h3><div class="say"><div class="tb">dile<button class="copy" type="button">Copiar</button></div><pre>Vuelve al último commit que funcionaba. Antes, dime qué vas a deshacer.</pre></div></article><article class="card"><span class="n">// nube</span><h3>Para la nube</h3><div class="say"><div class="tb">dile<button class="copy" type="button">Copiar</button></div><pre>Súbelo a GitHub en un repositorio privado.</pre></div></article></div>
+</div></section>
+
+<div class="cta band"><div class="wrap"><p>Cada semana, un concepto. Sin humo.</p><a href="https://www.instagram.com/franccosp/">Sígueme en Instagram</a></div></div>
+<footer class="band"><div class="wrap">// Franc Cosp · @franccosp · <a href="../">más recursos</a></div></footer>
+<p class="vis" aria-live="polite" id="live"></p>
+<script>
+for (const b of document.querySelectorAll(".copy")) b.addEventListener("click", async () => {
+  const p = b.closest(".say").querySelector("pre");
+  try { await navigator.clipboard.writeText(p.textContent); b.textContent = "Copiado ✓"; document.getElementById("live").textContent = "Copiado"; }
+  catch { const r = document.createRange(); r.selectNodeContents(p); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selecciónalo"; }
+  setTimeout(() => (b.textContent = "Copiar"), 1600);
+});
+</script>
+</body></html>

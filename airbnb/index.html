@@ -1,0 +1,143 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fotos de Airbnb sin fotógrafo</title>
+<meta name="description" content="Los pasos y el prompt de Franc Cosp para pasar de las fotos del móvil de un piso al anuncio de Airbnb listo para subir.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Geist:wght@400;600&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+/* VOICE de tú a tú. IDEA de las fotos del móvil al anuncio. PICTURE los 4 pasos del vídeo con lo que hace y lo que no, y el prompt
+   COLOUR sinfín #F4F4F1, tinta #0B0B0C, ámbar #FFB81C solo en el «ojo», acero #6B6C72
+   TYPE Unbounded (titular) + Geist, frases en Geist Mono. Misma familia que la chuleta de C1 */
+:root{color-scheme:light dark;--bg:light-dark(#F4F4F1,#0B0B0C);--ink:light-dark(#0B0B0C,#F4F4F1);--steel:light-dark(#5d5e64,#a4a5ab);--amber:#FFB81C;--line:light-dark(#dcdcd6,#26262a);--panel:light-dark(#ffffff,#141416);--soft:light-dark(#ecebe6,#1a1a1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header{padding-top:clamp(22px,4vw,44px)}
+.logo{font:600 15px "Geist Mono",monospace;letter-spacing:.04em}
+.logo i{display:inline-block;width:.55em;height:1em;background:var(--amber);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.logo i{animation:none}}
+h1{font:800 clamp(30px,5.6vw,58px)/1.05 Unbounded,system-ui,sans-serif;letter-spacing:-.02em;margin:14px 0 10px;max-width:18ch;text-wrap:balance}
+.sub{margin:0;color:var(--steel);max-width:60ch}
+section{padding-top:clamp(36px,6vw,64px)}
+h2{font:600 clamp(22px,3vw,30px)/1.1 Unbounded,sans-serif;letter-spacing:-.02em;margin:0 0 18px;max-width:28ch}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.card .n{font:600 13px "Geist Mono",monospace;color:var(--steel)}
+.card h3{margin:0;font:800 clamp(19px,2.2vw,24px)/1.1 Unbounded,sans-serif;letter-spacing:-.01em}
+.card p{margin:0}
+.card ul{margin:0;padding-left:18px}.card li{margin:4px 0}
+.ojo{background:color-mix(in srgb,var(--amber) 16%,transparent);border-left:4px solid var(--amber);border-radius:6px;padding:8px 10px;font-size:15px;line-height:1.45;margin:0}
+.ojo b{font:600 12px "Geist Mono",monospace;display:block;letter-spacing:.04em}
+.say{margin-top:auto;background:#0B0B0C;color:#e9e9e4;border-radius:10px;overflow:hidden;font:14px/1.5 "Geist Mono",monospace}
+.say .tb{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;background:#17171a;color:#8d8e94;font-size:12px}
+.say pre{margin:0;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+.say pre::before{content:"› ";color:var(--amber)}
+.say.file pre{padding:14px 16px;max-height:520px;overflow:auto}
+.say.file pre::before{content:none}
+.copy{all:unset;box-sizing:border-box;margin-left:auto;cursor:pointer;font:600 12px "Geist Mono",monospace;color:#0B0B0C;background:var(--amber);border-radius:6px;padding:0 10px;min-height:32px;display:inline-flex;align-items:center}
+.copy:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.big .card{border-width:2px}
+.mini{font:14px/1.5 "Geist Mono",monospace;background:var(--soft);border-radius:8px;padding:8px 10px;overflow-x:auto}
+.mini mark{background:var(--amber);color:#0B0B0C;padding:0 4px;border-radius:3px}
+code{font-family:"Geist Mono",monospace;font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.check{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.check li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.check input{width:22px;height:22px;accent-color:var(--amber);margin:2px 0 0;flex:none}
+.check label{cursor:pointer}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:f}
+.flow li{counter-increment:f;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;position:relative}
+.flow li::before{content:counter(f);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font:600 14px "Geist Mono",monospace;margin-bottom:8px}
+.flow li:last-child::before{background:var(--amber);color:#0B0B0C}
+.flow b{display:block;line-height:1.25}.flow span{color:var(--steel);font-size:15px}
+.rule{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:baseline}
+.rule .n{grid-row:span 2;font:800 28px/1 Unbounded,sans-serif;color:var(--amber)}
+.btn{display:inline-flex;align-items:center;font:600 15px Geist,sans-serif;background:var(--ink);color:var(--bg);border-radius:10px;padding:0 18px;min-height:44px;text-decoration:none}
+.btn:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.cta{margin-top:clamp(40px,7vw,72px);background:var(--amber);color:#0B0B0C}
+.cta .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:28px 0}
+.cta p{margin:0;font:800 clamp(20px,3vw,28px)/1.15 Unbounded,sans-serif;max-width:28ch}
+.cta a{font:600 16px Geist,sans-serif;color:#fff;background:#0B0B0C;border-radius:10px;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+footer{padding:24px 0 40px;font:14px "Geist Mono",monospace;color:var(--steel)}
+footer a{color:inherit}
+.vis{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:900px){.grid,.grid.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.grid,.grid.g2,.grid.g4,.flow{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+
+<header class="band"><div class="wrap">
+<div class="logo">FRANC<i></i> <span style="color:var(--steel)">// lo que te prometí en el vídeo</span></div>
+<h1>De las fotos del móvil al anuncio de Airbnb</h1>
+<p class="sub">Le paso las fotos del móvil de un piso y me devuelve las del anuncio. Estos son los pasos y el prompt.</p>
+</div></header>
+
+<section class="band big"><div class="wrap">
+<h2>Los 4 pasos del vídeo</h2>
+<div class="grid g4"><article class="card"><span class="n">// 1</span><h3>Elige</h3><p>Le das todas las fotos tal cual. Mide la nitidez y la luz y se queda con la mejor de cada habitación. Te dice por qué descarta las demás: movida, oscura o quemada.</p><p class="ojo"><b>OJO</b>La habitación la sabe por el nombre de la foto: <code>IMG_4521_salon.jpg</code>.</p></article><article class="card"><span class="n">// 2</span><h3>Arregla</h3><p>Luz, contraste, blancos y líneas rectas. Todas del mismo tamaño y estilo. Y quita la ubicación GPS del móvil.</p><p class="ojo"><b>OJO</b>No cambia cómo es el piso: no ordena ni quita trastos. Si la habitación está desordenada, ordénala antes de la foto.</p></article><article class="card"><span class="n">// 3</span><h3>Escribe el anuncio</h3><p>Con los datos del piso: título, descripción, la zona, los servicios, las normas y un pie para cada foto.</p><p class="ojo"><b>OJO</b>Antes de subirlo, mira en Airbnb el límite de caracteres del título.</p></article><article class="card"><span class="n">// 4</span><h3>Todo en una carpeta</h3><p>Las fotos en orden (la portada primero), el anuncio para copiar y pegar, los pies de foto, una vista previa y un .zip.</p></article></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>El prompt</h2>
+<p class="sub" style="margin-bottom:14px">Pégalo en Claude Code, dentro de una carpeta vacía. Funciona en tu ordenador, sin servicios de pago: solo Python.</p><div class="say file"><div class="tb">pégalo en Claude Code<button class="copy" type="button">Copiar</button></div><pre>Quiero un sistema en Python, en esta carpeta, que convierta las fotos que hago con el móvil
+de un piso en el anuncio listo para subir a Airbnb. Sin servicios de pago: solo Python y Pillow.
+
+Entrada: una carpeta del piso con
+  - fotos-movil/  todas las fotos tal cual, con la estancia en el nombre (IMG_4521_salon.jpg)
+  - piso.json     tipo, m², huéspedes, habitaciones, camas, baños, planta, puntos fuertes,
+                  qué hay cerca, servicios, horario de llegada y salida, normas
+
+Hazlo en 4 scripts que pueda lanzar uno a uno:
+1. 1_elegir.py: puntúa cada foto por nitidez (varianza del laplaciano) y luz (brillo medio,
+   zonas quemadas o negras) y elige la mejor de cada estancia. Hazme una página HTML con todas
+   las fotos, la elegida marcada y por qué se descartan las demás (movida, oscura, quemada).
+2. 2_arreglar.py: arregla las elegidas SIN cambiar cómo es el piso: balance de blancos suave,
+   contraste, luz con una curva, endereza las verticales (busca el ángulo que deja las líneas
+   más rectas) y recorta los bordes, mismo tamaño (1600x1067) y el mismo estilo en todas.
+   Quita los datos GPS del móvil. Hazme un antes/después con un deslizador.
+3. 3_anuncio.py: con piso.json escribe el título (sin pasarse del límite de caracteres),
+   la descripción, el espacio, la zona, los servicios agrupados, las normas y un pie por foto.
+4. 4_carpeta.py: monta listo-para-subir/ con las fotos en orden (la portada primero),
+   ANUNCIO.txt para copiar y pegar, PIES-DE-FOTO.txt, una vista previa en HTML y un .zip.
+
+Añade hacer_todo.py que lo lance todo seguido. Pruébalo con fotos de prueba y enséñame
+cada página en el navegador.</pre></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>¿Tienes una promoción entera?</h2>
+<p class="sub" style="margin-bottom:14px">El mismo sistema, ampliado: ficha de cada vivienda y la web de la promoción.</p><div class="say file"><div class="tb">después del primero<button class="copy" type="button">Copiar</button></div><pre>Ahora amplíalo para una promoción de obra nueva. Entrada: promocion.json con el nombre,
+municipio, entrega, calidades y cada vivienda (planta, habitaciones, baños, m² útiles y
+construidos, terraza, orientación, precio, estado y sus estancias con m²), los planos
+(planos/&lt;vivienda&gt;.png) y las fotos que ya existan (fotos/&lt;vivienda&gt;/, p. ej. el piso piloto).
+
+Haz promocion.py que deje:
+1. imagenes/&lt;vivienda&gt;/: las fotos que haya, elegidas y arregladas con los pasos 1 y 2;
+   y para lo que aún no existe, una imagen de recreación en el MISMO estilo, con la palabra
+   «Recreación» escrita dentro de la imagen. Nunca hagas pasar una recreación por una foto.
+2. fichas/&lt;vivienda&gt;.html: una ficha por vivienda, que se pueda imprimir: m² útiles y
+   construidos, habitaciones, baños, terraza, planta, orientación con brújula, precio y
+   estado, plano, superficies por estancia, calidades y las imágenes con su etiqueta
+   («Foto real», «Recreación», «Plano orientativo») y el aviso de que es orientativo.
+3. web/: la web de la promoción en HTML y CSS sin librerías, lista para subir: portada,
+   cifras clave, viviendas con filtros (habitaciones, solo disponibles), tabla de todas,
+   piso piloto, calidades y contacto. Que se vea bien en el móvil y en modo oscuro.
+
+Pruébalo con una promoción inventada de 6 viviendas y ábreme la web.</pre></div><p style="margin-top:14px"><p class="ojo"><b>OJO</b>Lo que aún no tiene foto sale como «Recreación», escrito dentro de la imagen. Nunca hagas pasar una recreación por una foto.</p></p>
+</div></section>
+
+<div class="cta band"><div class="wrap"><p>¿Te lo monto para tus pisos?</p><a href="https://www.instagram.com/franccosp/">Escríbeme por DM</a></div></div>
+<footer class="band"><div class="wrap">// Franc Cosp · @franccosp · <a href="../">más recursos</a></div></footer>
+<p class="vis" aria-live="polite" id="live"></p>
+<script>
+for (const b of document.querySelectorAll(".copy")) b.addEventListener("click", async () => {
+  const p = b.closest(".say").querySelector("pre");
+  try { await navigator.clipboard.writeText(p.textContent); b.textContent = "Copiado ✓"; document.getElementById("live").textContent = "Copiado"; }
+  catch { const r = document.createRange(); r.selectNodeContents(p); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selecciónalo"; }
+  setTimeout(() => (b.textContent = "Copiar"), 1600);
+});
+</script>
+</body></html>
