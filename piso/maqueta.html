@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maqueta 3D de un plano · Franc Cosp</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#F4F4F1;color:#0B0B0C;font:15px/1.4 Geist,system-ui,sans-serif;overflow:hidden}canvas{display:block;touch-action:none}
+#b{position:fixed;left:12px;top:12px;display:flex;gap:8px;flex-wrap:wrap}button{font:600 15px system-ui;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid #0B0B0C;background:#fff;cursor:pointer}button[aria-pressed=true]{background:#FFB81C}
+#a{position:fixed;left:12px;bottom:10px;margin:0;background:#ffffffd9;padding:4px 8px;border-radius:6px;font-size:13px}.et{position:fixed;transform:translate(-50%,-50%);background:#ffffffe6;border-radius:5px;padding:1px 6px;font-size:12px;pointer-events:none;white-space:nowrap}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head><body>
+<div id="b"><a href="./" style="display:inline-flex;align-items:center;min-height:44px;color:inherit;padding:0 8px">← Prompts</a><button data-p="A">Piso 1A</button><button data-p="B">Piso 1B</button></div><p id="a">Gira con el dedo y toca un piso · Mobiliario orientativo · plano inventado</p>
+<script type="module">
+import * as T from "three"; import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+const r=new T.WebGLRenderer({antialias:true}); r.shadowMap.enabled=true; r.shadowMap.type=T.PCFSoftShadowMap; document.body.append(r.domElement);
+const s=new T.Scene(); s.background=new T.Color("#F4F4F1"); const cam=new T.PerspectiveCamera(38,1,.1,100), o=new OrbitControls(cam,r.domElement); o.maxPolarAngle=1.25; o.minDistance=6; o.maxDistance=45; o.enableDamping=true;
+s.add(new T.HemisphereLight("#fff","#cfc8bb",2)); const sol=new T.DirectionalLight("#fff",2.4); sol.position.set(-7,14,-6); sol.castShadow=true; sol.shadow.mapSize.set(2048,2048); Object.assign(sol.shadow.camera,{left:-10,right:10,top:10,bottom:-10}); sol.shadow.bias=-.0004; s.add(sol);
+const CX=6.5,CZ=3.75,H=1.5,G=.18, m=c=>new T.MeshStandardMaterial({color:c,roughness:.85}), pared=m("#fbfaf7"), vid=new T.MeshStandardMaterial({color:"#8fc1e6",transparent:true,opacity:.45});
+const caja=(x,z,w,d,h,y=0,mat=pared,g=s)=>{const k=new T.Mesh(new T.BoxGeometry(w,h,d),mat);k.position.set(x-CX,y+h/2,z-CZ);k.castShadow=mat!==vid;k.receiveShadow=true;g.add(k);return k};
+// [horizontal?, línea fija, desde, hasta, huecos [desde,hasta,"v"entana|"p"uerta]]  (metros, medidos en el plano)
+const M=[[1,0,0,13,[[1.5,4.5,"v"],[8,11,"v"]]],[1,7.5,0,13,[[1,2.5,"v"],[5,6,"p"],[7,8,"p"],[10.5,12,"v"]]],[0,0,0,7.5,[]],[0,13,0,7.5,[]],[0,6.5,0,7.5,[]],[1,4,0,6.5,[[3,4,"p"]]],[1,4,6.5,13,[[8.6-6.5+6.5,9.6,"p"]]],[0,3.6,4,7.5,[[5,6,"p"]]],[0,9.4,4,7.5,[[5,6,"p"]]]];
+for(const [h,f,a,b,hu] of M){const t=(p,q,y,al,mat)=>{const c=(p+q)/2,l=q-p+(mat?0:G);h?caja(c,f,l,mat?.05:G,al,y,mat):caja(f,c,mat?.05:G,l,al,y,mat)};let p=a;for(const [x,y,k] of hu){t(p+(p>a?G/2:0),x-G/2,0,H);if(k=="v"){t(x+G/2,y-G/2,0,.9);t(x,y,.9,.6,vid)}p=y}t(p+(p>a?G/2:0),b,0,H)}
+const PISOS={A:{x0:0,c:"#ffd676",g:new T.Group},B:{x0:6.5,c:"#a9cde8",g:new T.Group}},ET=[],suelos=[];
+for(const [n,p] of Object.entries(PISOS)){s.add(p.g);const e=n=="B",X=(x)=>e?13-x:x,k=(x,z,w,d,h,y,c)=>caja(X(x),z,w,d,h,y,m(c),p.g);
+ p.s=caja(p.x0+3.25,3.75,6.5,7.5,.08,-.08,m(p.c),p.g);p.s.userData.p=n;suelos.push(p.s);
+ k(.9,1.9,.9,2.1,.42,0,"#e6dccb");k(.55,1.9,.22,2.1,.8,0,"#e6dccb");k(2.1,1.9,.6,1.1,.36,0,"#c89f6c");                 // sofá y mesa baja
+ k(6.08,1.9,.62,3.2,.9,0,"#efece6");k(6.08,1.9,.64,3.2,.04,.9,"#5d5e64");k(4.4,1.7,.85,1.4,.74,0,"#c89f6c");for(const z of[1.3,2.1])for(const x of[3.8,5])k(x,z,.4,.4,.46,0,"#8c6b47"); // cocina, mesa y sillas
+ k(1.1,6.1,2,1.5,.5,0,"#fff");k(.18,6.1,.12,1.6,1,0,"#c89f6c");k(.55,5.75,.4,.55,.12,.5,"#e6dccb");k(.55,6.45,.4,.55,.12,.5,"#e6dccb");k(1.2,4.4,1.8,.6,1.5,0,"#d9c3a2"); // dormitorio
+ k(5.9,4.75,.95,1.3,.1,0,"#dfeaf2");k(6.15,6.05,.5,.8,.8,0,"#fff");k(4.2,7.1,.5,.62,.42,0,"#fff");                      // baño: ducha, lavabo, inodoro
+ for(const [t,x,z] of [["Salón-cocina",3.1,.75],["Dormitorio",2.1,5.3],["Baño",5,5.6]]){const d=document.createElement("div");d.className="et";d.textContent=t;document.body.append(d);ET.push([d,new T.Vector3(X(x)-CX,.9,z-CZ),n])}}
+let sel=null;const pon=n=>{sel=sel==n?null:n;for(const [k,p] of Object.entries(PISOS)){const on=!sel||sel==k;p.g.traverse(q=>{if(q.isMesh){q.material.transparent=!on;q.material.opacity=on?1:.18;q.material.needsUpdate=true}});document.querySelector(`[data-p=${k}]`).setAttribute("aria-pressed",sel==k)}window.sel=sel};window.pon=pon;
+document.querySelectorAll("button").forEach(b=>b.onclick=()=>pon(b.dataset.p));let d0;r.domElement.addEventListener("pointerdown",e=>d0=[e.clientX,e.clientY]);r.domElement.addEventListener("pointerup",e=>{if(Math.hypot(e.clientX-d0[0],e.clientY-d0[1])>6)return;const rc=new T.Raycaster;rc.setFromCamera(new T.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),cam);const h=rc.intersectObjects(suelos)[0];if(h)pon(h.object.userData.p)});
+const tam=()=>{const w=innerWidth,h=innerHeight;r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(w,h);cam.aspect=w/h;const d=Math.max(17,14.5/(2*Math.tan(.332)*Math.min(cam.aspect,1.6))*1.05);cam.position.set(0,d*.86,d*.5);cam.updateProjectionMatrix()};addEventListener("resize",tam);tam();
+const v=new T.Vector3;r.setAnimationLoop(()=>{o.update();r.render(s,cam);for(const [d,p,n] of ET){v.copy(p).project(cam);d.style.left=(v.x+1)/2*innerWidth+"px";d.style.top=(1-v.y)/2*innerHeight+"px";d.style.opacity=!sel||sel==n?1:.2}});
+</script></body></html>
