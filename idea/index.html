@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cómo he hecho mi vídeo de cine con IA</title>
+<meta name="description" content="Los pasos y los textos que usé para hacer un vídeo de cine en una tarde, sin cámara ni equipo: guion, tu cara, los paisajes, tu voz y el montaje.">
+<style>
+
+:root{color-scheme:light dark;--bg:light-dark(#F4F4F1,#0B0B0C);--ink:light-dark(#0B0B0C,#F4F4F1);--steel:light-dark(#5d5e64,#a4a5ab);--amber:#FFB81C;--line:light-dark(#dcdcd6,#26262a);--panel:light-dark(#ffffff,#141416);--soft:light-dark(#ecebe6,#1a1a1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header{padding-top:clamp(22px,4vw,44px)}
+.logo{font:600 15px "Geist Mono",monospace;letter-spacing:.04em}
+.logo i{display:inline-block;width:.55em;height:1em;background:var(--amber);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.logo i{animation:none}}
+h1{font:800 clamp(30px,5.6vw,58px)/1.05 Unbounded,system-ui,sans-serif;letter-spacing:-.02em;margin:14px 0 10px;max-width:18ch;text-wrap:balance}
+.sub{margin:0;color:var(--steel);max-width:60ch}
+section{padding-top:clamp(36px,6vw,64px)}
+h2{font:600 clamp(22px,3vw,30px)/1.1 Unbounded,sans-serif;letter-spacing:-.02em;margin:0 0 18px;max-width:28ch}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.card .n{font:600 13px "Geist Mono",monospace;color:var(--steel)}
+.card h3{margin:0;font:800 clamp(19px,2.2vw,24px)/1.1 Unbounded,sans-serif;letter-spacing:-.01em}
+.card p{margin:0}
+.card ul{margin:0;padding-left:18px}.card li{margin:4px 0}
+.ojo{background:color-mix(in srgb,var(--amber) 16%,transparent);border-left:4px solid var(--amber);border-radius:6px;padding:8px 10px;font-size:15px;line-height:1.45;margin:0}
+.ojo b{font:600 12px "Geist Mono",monospace;display:block;letter-spacing:.04em}
+.say{margin-top:auto;background:#0B0B0C;color:#e9e9e4;border-radius:10px;overflow:hidden;font:14px/1.5 "Geist Mono",monospace}
+.say .tb{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;background:#17171a;color:#8d8e94;font-size:12px}
+.say pre{margin:0;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+.say pre::before{content:"› ";color:var(--amber)}
+.say.file pre{padding:14px 16px;max-height:520px;overflow:auto}
+.say.file pre::before{content:none}
+.copy{all:unset;box-sizing:border-box;margin-left:auto;cursor:pointer;font:600 12px "Geist Mono",monospace;color:#0B0B0C;background:var(--amber);border-radius:6px;padding:0 10px;min-height:32px;display:inline-flex;align-items:center}
+.copy:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.big .card{border-width:2px}
+.mini{font:14px/1.5 "Geist Mono",monospace;background:var(--soft);border-radius:8px;padding:8px 10px;overflow-x:auto}
+.mini mark{background:var(--amber);color:#0B0B0C;padding:0 4px;border-radius:3px}
+code{font-family:"Geist Mono",monospace;font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.check{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.check li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.check input{width:22px;height:22px;accent-color:var(--amber);margin:2px 0 0;flex:none}
+.check label{cursor:pointer}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:f}
+.flow li{counter-increment:f;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;position:relative}
+.flow li::before{content:counter(f);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font:600 14px "Geist Mono",monospace;margin-bottom:8px}
+.flow li:last-child::before{background:var(--amber);color:#0B0B0C}
+.flow b{display:block;line-height:1.25}.flow span{color:var(--steel);font-size:15px}
+.rule{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:baseline}
+.rule .n{grid-row:span 2;font:800 28px/1 Unbounded,sans-serif;color:var(--amber)}
+.btn{display:inline-flex;align-items:center;font:600 15px Geist,sans-serif;background:var(--ink);color:var(--bg);border-radius:10px;padding:0 18px;min-height:44px;text-decoration:none}
+.btn:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.cta{margin-top:clamp(40px,7vw,72px);background:var(--amber);color:#0B0B0C}
+.cta .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:28px 0}
+.cta p{margin:0;font:800 clamp(20px,3vw,28px)/1.15 Unbounded,sans-serif;max-width:28ch}
+.cta a{font:600 16px Geist,sans-serif;color:#fff;background:#0B0B0C;border-radius:10px;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+footer{padding:24px 0 40px;font:14px "Geist Mono",monospace;color:var(--steel)}
+footer a{color:inherit}
+.vis{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:900px){.grid,.grid.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.grid,.grid.g2,.grid.g4,.flow{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>.copy{cursor:pointer}</style></head><body>
+<header class="band"><div class="wrap"><div class="logo">franccosp<i></i></div>
+<h1>Cómo he hecho mi vídeo de cine con IA</h1>
+<p class="sub">Sin cámara, sin estudio y sin equipo. Los cinco pasos y los textos que usé, para que hagas el tuyo. Copia, pega y cambia lo que va entre corchetes.</p></div></header>
+<section class="band"><div class="wrap"><div class="grid g2"><div class="card"><span class="n">PASO 1</span><h3>La idea, en frases cortas</h3><p class="ojo"><b>OJO</b>Una frase, un plano. Si una frase no se puede ver, cámbiala.</p><div class="say"><div class="tb">pégalo en Claude<button class="copy" data-c>Copiar</button></div><pre>Quiero un vídeo de 45 segundos que parezca una escena de cine. La idea es: [ESCRIBE TU IDEA EN UNA FRASE].
+Escríbeme el guion en frases de menos de 10 palabras. Para cada frase dime:
+1. Qué se ve (un solo plano, con lugar, luz y movimiento de cámara).
+2. Una palabra gigante que salga en pantalla.
+La primera frase tiene que hacer que nadie pase de largo. Pregúntame lo que te falte antes de escribir.</pre></div></div><div class="card"><span class="n">PASO 2</span><h3>Que salgas tú, y no uno que se te parece</h3><p class="ojo"><b>OJO</b>El truco que más me costó: no describas tu cara. Si escribes «pelo rizado» o «barba», te cambia por otro. Sube 4 fotos (frente, tres cuartos, perfil y medio cuerpo) y pide que la copie tal cual.</p><div class="say"><div class="tb">pégalo en el generador de vídeo, con tus 4 fotos<button class="copy" data-c>Copiar</button></div><pre>The exact same man as in the reference photos, his face and hair copied unchanged from the photos. Plain black t-shirt, mouth closed.
+Chest-up close shot, dark film set, a big cinema camera out of focus on the left, he looks straight into the lens.
+Real footage, 35mm film, low warm light from one side, natural small movements, slow camera push-in. No text, no logos, no music, no speech.</pre></div></div><div class="card"><span class="n">PASO 3</span><h3>Los paisajes: primero la foto, luego el movimiento</h3><p class="ojo"><b>OJO</b>Haz la imagen fija hasta que te guste y úsala como primer fotograma. Sale más barato que generar vídeo a ciegas.</p><div class="say"><div class="tb">pégalo en el generador de vídeo, con tu imagen<button class="copy" data-c>Copiar</button></div><pre>Real footage, 35mm film. The light slowly changes from night to golden sunrise, the clouds move below, the coat moves in the wind.
+Slow camera push-in. No text, no music, no speech.</pre></div></div><div class="card"><span class="n">PASO 4</span><h3>Tu voz</h3><p class="ojo"><b>OJO</b>Léelo tú, en una nota de voz del móvil y en un sitio sin eco. Probé a clonar mi voz y no había color: la de verdad engancha más. Si te equivocas, repite la frase y sigue.</p><div class="say"><div class="tb">pégalo en Claude<button class="copy" data-c>Copiar</button></div><pre>Pasa este guion a texto para leerlo en voz alta: una frase por línea, una pausa donde haya que respirar y ninguna palabra que se me trabe. No cambies lo que dice.
+[PEGA AQUÍ TU GUION]</pre></div></div><div class="card"><span class="n">PASO 5</span><h3>Las letras gigantes por detrás de ti</h3><p class="ojo"><b>OJO</b>Son tres capas: tu vídeo abajo, la palabra en medio y tú recortado encima. En CapCut: duplica el clip, quítale el fondo a la copia y pon el texto entre las dos.</p><div class="say"><div class="tb">pégalo en Claude<button class="copy" data-c>Copiar</button></div><pre>Este es mi guion con el segundo de cada palabra: [PÉGALO].
+Dime, plano a plano, qué palabra va gigante, en qué segundo entra, si va por delante o por detrás de mí y qué texto pequeño la acompaña. Un cambio cada 1 o 2 segundos y nunca dos frases a la vez.</pre></div></div><div class="card"><span class="n">LO QUE USÉ</span><h3>Herramientas</h3><ul><li><b>Claude</b>: guion, montaje y letras.</li><li><b>HeyGen</b>: los planos (dentro, el modelo Seedance 2.6 para los que salgo yo).</li><li><b>Gasto:</b> 24 créditos por cada clip de 5 segundos conmigo y 6 por cada paisaje de 8 segundos.</li><li><b>Consejo:</b> pide 2 o 3 planos dentro del mismo clip de 5 segundos. Pagas uno y te llevas tres.</li></ul><p class="ojo"><b>ANTES DE PUBLICAR</b>Usa solo tu cara y tu voz, y marca el vídeo como hecho con IA en Instagram y TikTok.</p></div></div></div></section>
+<section class="band"><div class="wrap"><p class="sub">Los textos de los pasos 2 y 3 van en inglés porque es como mejor me han funcionado.</p><p class="sub" style="padding-bottom:60px">Hecho por Franc Cosp · <a href="../">más recursos</a></p></div></section>
+<script>document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.closest('.say').querySelector('pre').textContent);b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar',1500)})</script>
+<!--salida--><style>.sal{background:#FFB81C;color:#111;padding:clamp(28px,5vw,56px) max(5vw,16px);font:17px/1.5 Geist,Inter,system-ui,sans-serif}.sal div{max-width:1100px;margin:0 auto}.sal h2{color:#111;font:800 clamp(26px,4.4vw,42px)/1.1 Unbounded,"Archivo Black",system-ui,sans-serif;margin:0 0 10px;max-width:20ch;text-wrap:balance}.sal p{margin:0 0 18px;max-width:56ch;color:#111}.sal a{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;margin:0 10px 10px 0;border-radius:10px;font-weight:600;text-decoration:none;background:#111;color:#fff}.sal a+a{background:none;color:#111;box-shadow:inset 0 0 0 2px #111}.sal a:focus-visible{outline:3px solid #fff;outline-offset:2px}</style>
+<aside class="sal"><div><h2>¿Tienes un negocio?</h2><p>Este es el que contesta solo mientras el dueño duerme.</p><a href="https://mims.studio/?utm_source=franccosp&amp;utm_medium=recursos&amp;utm_campaign=idea">Que la IA conteste tu WhatsApp y tu teléfono</a></div></aside><!--/salida--></body></html>
